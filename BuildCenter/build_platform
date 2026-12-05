@@ -1,0 +1,24 @@
+: << 'BATCH'
+@echo off
+: =============================================================================
+: Copyright (c) 2026 Aditya Inc. All rights reserved.
+: IDENTIFICATION: buildcenter/build_platform
+: =============================================================================
+
+: Phase 1: Build Pipeline Configuration
+cmake -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_PREFIX_PATH="C:\Qt\6.8.3\mingw_64" -S .. -B ../build
+
+: Phase 2: Target Compilation & Binary Exit
+cmake --build ../build & exit
+BATCH
+
+# =============================================================================
+# Copyright (c) 2026 Aditya Inc. All rights reserved.
+# IDENTIFICATION: buildcenter/build_platform
+# =============================================================================
+
+# Phase 1: Build Pipeline Configuration
+cmake -DCMAKE_BUILD_TYPE=Debug -S .. -B ../build
+
+# Phase 2: Target Compilation
+cmake --build ../build
